@@ -1,0 +1,97 @@
+/* ── Floating music player ─────────────────────────────────────── */
+.music-player {
+  position: fixed;
+  bottom: 1.4rem;
+  right: 1.4rem;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-direction: row-reverse;   /* hint appears to the left */
+}
+
+/* ── Button ──────────────────────────────────────────────────────── */
+.music-btn {
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  background: rgba(30, 10, 50, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+}
+
+.music-btn:hover {
+  transform: scale(1.12);
+  border-color: rgba(255, 80, 150, 0.8);
+  box-shadow: 0 6px 28px rgba(233, 30, 99, 0.5);
+}
+
+.music-btn--playing {
+  border-color: rgba(233, 30, 99, 0.6);
+  animation: musicPulse 2s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+  0%, 100% { box-shadow: 0 4px 20px rgba(233, 30, 99, 0.4); }
+  50%       { box-shadow: 0 4px 32px rgba(233, 30, 99, 0.75); }
+}
+
+.music-icon {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+/* ── Animated wave bars ──────────────────────────────────────────── */
+.music-wave {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.music-wave i {
+  display: block;
+  width: 3px;
+  background: #f48fb1;
+  border-radius: 2px;
+  animation: waveBar 0.9s ease-in-out infinite;
+}
+
+.music-wave i:nth-child(1) { height: 6px;  animation-delay: 0s;    }
+.music-wave i:nth-child(2) { height: 12px; animation-delay: 0.15s; }
+.music-wave i:nth-child(3) { height: 8px;  animation-delay: 0.3s;  }
+.music-wave i:nth-child(4) { height: 10px; animation-delay: 0.45s; }
+
+@keyframes waveBar {
+  0%, 100% { transform: scaleY(0.5); }
+  50%       { transform: scaleY(1.4); }
+}
+
+/* ── Hint tooltip ────────────────────────────────────────────────── */
+.music-hint {
+  background: rgba(20, 5, 40, 0.85);
+  color: rgba(255, 220, 235, 0.9);
+  font-size: 0.75rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: hintFade 5s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes hintFade {
+  0%   { opacity: 1; }
+  70%  { opacity: 1; }
+  100% { opacity: 0; }
+}
